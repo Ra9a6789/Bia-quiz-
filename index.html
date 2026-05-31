@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UM QUIZ MUITO importante</title>
+    <style>
+        /* Estilos Fofos e Fluidos (Kawaii 120hz feel) */
+        :root {
+            --pink-bg: #ffe6f2;
+            --pink-card: #ffffff;
+            --pink-primary: #ff85c0;
+            --pink-hover: #ff6eb4;
+            --text-color: #5c3a4d;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--pink-bg);
+            font-family: 'Nunito', 'Comic Sans MS', sans-serif;
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            transition: background-color 0.1s;
+        }
+
+        #app {
+            width: 90%;
+            max-width: 500px;
+            perspective: 1000px;
+        }
+
+        .card {
+            background: var(--pink-card);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 133, 192, 0.2);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+            animation: floatIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            display: none;
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        @keyframes floatIn {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        h1, h2 {
+            margin-top: 0;
+            color: var(--pink-primary);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 15px;
+            background: var(--pink-primary);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow: 0 5px 15px rgba(255, 133, 192, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--pink-hover);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(255, 133, 192, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Efeito Glitch e Macabro para a Pergunta 4 */
+        .glitch-text {
+            animation: glitch-anim 0.2s infinite;
+            color: #333;
+        }
+
+        .glitch-btn {
+            background: #222 !important;
+            color: #fff !important;
+            box-shadow: none !important;
+            animation: glitch-anim-btn 0.1s infinite;
+        }
+
+        @keyframes glitch-anim {
+            0% { transform: translate(0) skew(0deg); text-shadow: -2px 0 red, 2px 0 blue; }
+            20% { transform: translate(-2px, 1px) skew(2deg); text-shadow: 2px 0 red, -2px 0 blue; }
+            40% { transform: translate(-1px, -2px) skew(-2deg); text-shadow: none; }
+            60% { transform: translate(3px, 1px) skew(5deg); text-shadow: -1px 0 red, 1px 0 blue; }
+            80% { transform: translate(-2px, -1px) skew(-1deg); text-shadow: 2px 0 red, -2px 0 blue; }
+            100% { transform: translate(0) skew(0deg); text-shadow: -2px 0 red, 2px 0 blue; }
+        }
+
+        @keyframes glitch-anim-btn {
+            0% { transform: translate(1px, 1px); opacity: 0.9; }
+            50% { transform: translate(-1px, -1px); opacity: 1; }
+            100% { transform: translate(1px, -1px); opacity: 0.8; }
+        }
+
+        /* Tela Final RENARA */
+        #renara-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #8b0000;
+            color: #ff0000;
+            justify-content: center;
+            align-items: center;
+            font-size: 15vw;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-shadow: 5px 5px 20px #000;
+            z-index: 9999;
+            animation: shake 0.5s infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(2px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(0px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(2px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(2px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <div id="start-screen" class="card active">
+            <h1>UM QUIZ MUITO importante</h1>
+            <p>Prepare-se para o teste de conhecimentos mais fofo (e estranho) de todos! 💕✨</p>
+            <button class="btn" onclick="startQuiz()">Começar!</button>
+        </div>
+
+        <div id="quiz-screen" class="card">
+            <h2 id="question-title">Pergunta</h2>
+            <div id="options-container">
+                </div>
+        </div>
+
+        <div id="result-screen" class="card">
+            <h1>Fim do Quiz! 🌸</h1>
+            <p id="score-text">Você acertou X de Y.</p>
+            <button class="btn" onclick="triggerEnding()" style="background-color: #ff4d4d;">Aperte aqui para o seu prêmio</button>
+        </div>
+    </div>
+
+    <div id="renara-screen">RENARA</div>
+
+    <script>
+        const questions = [
+            {
+                question: "Porque renara é careca?",
+                options: [
+                    "1) pq ela e muito amada",
+                    "2) 2022",
+                    "3) pq a maryana a deixou assim"
+                ],
+                correct: 1 // 2022
+            },
+            {
+                question: "Quem puxou o cabelo da bia?",
+                options: [
+                    "1) Seus ex",
+                    "2) Turrito",
+                    "3) Alice"
+                ],
+                correct: [1, 2] // 2 e 3 podem ser certas (índice 1 e 2 no array)
+            },
+            {
+                question: "Quem era o cheiro de camarao?",
+                options: [
+                    "1) Boia",
+                    "2) Manuela",
+                    "3) Pinguelo"
+                ],
+                correct: 1 // Manuela
+            },
+            {
+                question: "Quem peidou na aula da glelma?",
+                options: [
+                    "1) (?)",
+                    "2) (?)",
+                    "3) (?)"
+                ],
+                isGlitch: true,
+                correct: "all" // Todas são certas
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let glitchInterval;
+
+        function showScreen(id) {
+            document.querySelectorAll('.card').forEach(card => {
+                card.classList.remove('active');
+            });
+            // Pequeno delay para a animação fluida de entrada
+            setTimeout(() => {
+                document.getElementById(id).classList.add('active');
+            }, 50);
+        }
+
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            showScreen('quiz-screen');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            clearInterval(glitchInterval);
+            const q = questions[currentQuestion];
+            const title = document.getElementById('question-title');
+            const optionsContainer = document.getElementById('options-container');
+            
+            title.textContent = q.question;
+            title.className = q.isGlitch ? 'glitch-text' : '';
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn ' + (q.isGlitch ? 'glitch-btn' : '');
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswer(index);
+                optionsContainer.appendChild(btn);
+            });
+
+            // Se for a pergunta glitch, embaralha o texto bizarramente
+            if (q.isGlitch) {
+                const chars = "!<>-_\\/[]{}—=+*^?#_";
+                const buttons = optionsContainer.querySelectorAll('.btn');
+                glitchInterval = setInterval(() => {
+                    buttons.forEach(btn => {
+                        let randomStr = "";
+                        for(let i = 0; i < 15; i++) {
+                            randomStr += chars.charAt(Math.floor(Math.random() * chars.length));
+                        }
+                        btn.textContent = randomStr;
+                    });
+                }, 80); // Muda os caracteres a cada 80ms
+            }
+        }
+
+        function checkAnswer(selectedIndex) {
+            const q = questions[currentQuestion];
+            
+            let isCorrect = false;
+            if (q.correct === "all") {
+                isCorrect = true;
+            } else if (Array.isArray(q.correct)) {
+                if (q.correct.includes(selectedIndex)) isCorrect = true;
+            } else {
+                if (q.correct === selectedIndex) isCorrect = true;
+            }
+
+            if (isCorrect) score++;
+
+            currentQuestion++;
+            
+            // Suaviza a transição entre as perguntas
+            const quizCard = document.getElementById('quiz-screen');
+            quizCard.classList.remove('active');
+            
+            setTimeout(() => {
+                if (currentQuestion < questions.length) {
+                    loadQuestion();
+                    quizCard.classList.add('active');
+                } else {
+                    endQuiz();
+                }
+            }, 300); // 300ms de fluidez
+        }
+
+        function endQuiz() {
+            clearInterval(glitchInterval);
+            document.getElementById('score-text').textContent = `Você acertou ${score} de ${questions.length} perguntas!`;
+            showScreen('result-screen');
+        }
+
+        function triggerEnding() {
+            // Apaga tudo da tela
+            document.getElementById('app').style.display = 'none';
+            document.body.style.backgroundColor = '#000'; // Fundo preto antes do susto
+            
+            // Mostra a tela final em vermelho escrito RENARA
+            setTimeout(() => {
+                const jumpscare = document.getElementById('renara-screen');
+                jumpscare.style.display = 'flex';
+                
+                // Toca um beep silencioso ou apenas trava a tela
+                document.body.style.backgroundColor = '#8b0000';
+            }, 100);
+        }
+    </script>
+</body>
+</html>
